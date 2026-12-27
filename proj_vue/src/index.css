@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 设计系统 - 课程小组任务协同平台 */
+@layer base {
+  :root {
+    --radius: 1rem;
+    --primary: 215 33% 17%;
+    --primary-foreground: 210 40% 98%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 7%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 33% 17%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 215 33% 17%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 215 33% 17%;
+    --chart-1: 215 33% 17%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 199 89% 48%;
+    --chart-5: 262 83% 58%;
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 16% 47%;
+    --sidebar-primary: 215 33% 17%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 97%;
+    --sidebar-accent-foreground: 215 33% 17%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 215 33% 17%;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --card: 215 33% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 33% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 215 33% 17%;
+    --secondary: 215 28% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 215 28% 18%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 18%;
+    --input: 215 28% 18%;
+    --ring: 210 40% 98%;
+    --sidebar-background: 215 33% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 215 33% 17%;
+    --sidebar-accent: 215 28% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 28% 18%;
+    --sidebar-ring: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: Inter, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* 下拉框与系统设计统一：字体、配色、圆角、间距 */
+  select {
+    @apply bg-background text-foreground;
+    font-family: inherit;
+    color-scheme: light;
+    border-radius: 0.75rem;
+    cursor: pointer;
+  }
+  select:focus {
+    outline: none;
+  }
+  select option {
+    background-color: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    font-family: inherit;
+    padding: 9px 12px;
+    margin-block: 2px;
+    border-radius: 0.6rem;
+    cursor: pointer;
+  }
+  select option:hover,
+  select option:focus-visible {
+    background-color: hsl(var(--muted));
+    color: hsl(var(--foreground));
+  }
+  select option:checked {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* 现代可定制下拉（Chrome 135+）：让展开的 Option 列表与系统设计一致 */
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      padding-block: 0;
+      padding-right: 2.25rem;
+      align-items: center;
+      line-height: 1.25;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select:hover {
+      border-color: hsl(var(--muted-foreground) / 0.4);
+    }
+    select:open {
+      border-color: hsl(var(--ring));
+      box-shadow: 0 0 0 3px hsl(var(--ring) / 0.08);
+    }
+    select::picker-icon {
+      color: hsl(var(--muted-foreground));
+      margin-left: auto;
+      margin-right: 0.25rem;
+      transition: transform 0.2s ease;
+    }
+    select:open::picker-icon {
+      transform: rotate(180deg);
+    }
+    select::picker(select) {
+      margin-top: 6px;
+      padding: 6px;
+      border: 1px solid hsl(var(--border));
+      border-radius: 0.9rem;
+      background: hsl(var(--popover));
+      box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.22);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 0.6rem;
+      color: hsl(var(--popover-foreground));
+      font-size: 0.875rem;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    option:hover,
+    option:focus-visible {
+      background: hsl(var(--muted));
+      color: hsl(var(--foreground));
+    }
+    option:checked,
+    option:checked:hover {
+      background: hsl(var(--primary) / 0.09);
+      color: hsl(var(--primary));
+      font-weight: 600;
+    }
+    option::checkmark {
+      order: 99;
+      margin-left: auto;
+      color: hsl(var(--primary));
+    }
+    option:disabled {
+      color: hsl(var(--muted-foreground));
+      cursor: not-allowed;
+    }
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
